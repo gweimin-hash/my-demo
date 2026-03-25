@@ -40,12 +40,8 @@ public class CustomerController {
 
     @PostMapping("/register")
     public ResponseEntity<String> register(@Valid @RequestBody CustomerDTO customerRequest) throws CustomerExistingException {
-        try {
-            customerRequest.setPassword(passwordEncoder.encode(customerRequest.getPassword()));
-            customerService.registerNewCustomer(customerRequest);
-        } catch (Exception e) {
-            log.error("Something wrong with Repository");
-        }
+        customerRequest.setPassword(passwordEncoder.encode(customerRequest.getPassword()));
+        customerService.registerNewCustomer(customerRequest);
         return ResponseEntity.ok("Customer registered successfully");
     }
 
